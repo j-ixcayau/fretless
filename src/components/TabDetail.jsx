@@ -76,10 +76,10 @@ export default function TabDetail({
     return () => clearTimeout(timeout);
   }, [countdown]);
 
-  // Inactivity timer for Play Mode controls
+  // Auto-hide controls only while auto-scroll is playing.
   useEffect(() => {
     let timeoutId;
-    if (isPlayMode && !speedOpen && !controlsFocused && !isCountingDown) {
+    if (isAutoScrolling && !speedOpen && !controlsFocused) {
       const resetTimer = () => {
         setShowControls(true);
         clearTimeout(timeoutId);
@@ -104,7 +104,7 @@ export default function TabDetail({
     } else {
       setShowControls(true);
     }
-  }, [isPlayMode, speedOpen, controlsFocused, isCountingDown]);
+  }, [isAutoScrolling, speedOpen, controlsFocused]);
 
   const changeFontSize = (delta) => {
     setScrollState("idle");
